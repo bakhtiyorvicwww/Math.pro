@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematika | Milliy sertifikatga tayyorgarlik</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233d;--text:#edf2ff;--muted:#9eabc8;--accent:#6d8cff;--green:#39d6a0;--red:#ff6b7d;--line:#293654}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1b2d55 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b1020eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-weight:900;letter-spacing:.3px;font-size:18px}.logo span{color:var(--green)}.timer{font-weight:800;background:#1b2947;border:1px solid #3a4b70;padding:10px 14px;border-radius:12px;font-variant-numeric:tabular-nums;cursor:pointer}
+.wrap{max-width:1250px;margin:auto;padding:28px 18px 70px}.hero{padding:34px 28px;border:1px solid #31446b;border-radius:24px;background:linear-gradient(120deg,#172748,#17213a 65%,#183d48);margin-bottom:22px}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.hero h1{font-size:clamp(28px,5vw,48px);margin:10px 0}.hero p{color:#c1cce3;max-width:760px;line-height:1.65}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:#0e1830aa;border:1px solid #34476a;padding:12px 16px;border-radius:14px}.stat b{display:block;font-size:22px}.stat small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:20px}.side,.content,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px}.side{padding:18px;height:max-content;position:sticky;top:82px}.side h3{margin:0 0 12px}.navbtn,.topicbtn{width:100%;text-align:left;background:transparent;color:var(--text);border:0;padding:11px 12px;border-radius:10px;cursor:pointer;font:inherit}.navbtn:hover,.topicbtn:hover,.topicbtn.active{background:#233252}.navbtn.active{background:#233e52;color:var(--green)}.topicbtn{font-size:13px;color:#c5cee2;border-bottom:1px solid #202c46;border-radius:0}.topicbtn small{color:#7f91b5;margin-right:8px}
+.content{padding:22px;min-width:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}.search{flex:1;min-width:180px;background:#0c1426;border:1px solid var(--line);color:white;padding:12px 14px;border-radius:11px;font:inherit}
+button.primary,.btn{background:var(--accent);border:0;color:white;padding:11px 16px;border-radius:11px;font-weight:750;cursor:pointer}.btn.secondary{background:#263653}.btn.green{background:#138a68}.btn:disabled{opacity:.45;cursor:not-allowed}
+.section-title{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.lesson-title{font-size:clamp(23px,4vw,32px);margin:8px 0 14px}.lead{color:#c6d0e5;line-height:1.7}.note{background:#0c162b;border-left:3px solid var(--green);padding:15px 17px;border-radius:9px;margin:16px 0;line-height:1.7}.formula{font-family:Georgia,serif;font-size:18px;color:#b8c9ff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{padding:17px;margin:14px 0}.card h3{margin:0 0 10px}.muted{color:var(--muted);line-height:1.6}.video{display:inline-flex;align-items:center;gap:8px;color:#ff9ca8;text-decoration:none;font-weight:750;margin-top:10px}.video:hover{text-decoration:underline}
+.quizq{padding:15px 0;border-bottom:1px solid var(--line)}.quizq p{font-weight:700;margin:0 0 10px}.option{display:block;padding:9px 12px;margin:6px 0;background:#0d172b;border:1px solid #2a3958;border-radius:9px;cursor:pointer;color:#dce5fa}.option input{margin-right:8px}.result{padding:12px;border-radius:10px;margin-top:12px;background:#132d2a;color:#9ef1d3}.bad{background:#351d2a;color:#ffb6c0}
+.progress{height:8px;background:#26334e;border-radius:10px;overflow:hidden;margin:10px 0 18px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--green));width:0}
+.hidden{display:none!important}.topiclist{max-height:65vh;overflow:auto}.pill{display:inline-block;border:1px solid #3a4d70;color:#b9c8e7;border-radius:30px;padding:5px 9px;font-size:11px;margin:3px}
+footer{text-align:center;color:#7f8eaa;padding:30px 10px;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.topiclist{max-height:250px}.grid2{grid-template-columns:1fr}header{padding:12px 4%}.hero{padding:25px 20px}.content{padding:17px}}
+
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 30% 20%,#1b2d55 0,transparent 40%),radial-gradient(circle at 80% 80%,#183d48 0,transparent 40%),var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.splash h1{font-size:clamp(36px,7vw,64px);margin:10px 0 8px;background:linear-gradient(90deg,#6d8cff,#39d6a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.splash p{color:#c1cce3;max-width:520px;line-height:1.6;margin-bottom:28px;font-size:18px}
+.splash .btn{font-size:18px;padding:16px 40px;border-radius:14px}
+.math-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0.07}
+.math-bg span{position:absolute;font-size:28px;color:#6d8cff;font-weight:700;animation:float 20s infinite linear}
+@keyframes float{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-10vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="math-bg" id="mathBg"></div>
+<div class="splash" id="splash">
+  <div class="eyebrow">MILLIY SERTIFIKAT</div>
+  <h1>MATHPRO</h1>
+  <p>Matematikani chuqur o‘rgan, 30 ta test bilan mashq qil va yakuniy sinovga tayyorlan.</p>
+  <button class="btn green" onclick="startApp()">Tayyorman 🚀</button>
+</div>
+
+<header><div class="logo">MATH<span>PRO</span> <small style="color:#8fa0c2;font-weight:500">/ Milliy sertifikat</small></div><div class="timer" id="timer" onclick="startTimer()">150:00 (boshlash)</div></header>
+<div class="wrap">
+<section class="hero"><div class="eyebrow">To‘liq tayyorgarlik platformasi</div><h1>Matematikani ishonch bilan o‘rgan.</h1><p>Har bir mavzuda chuqurroq tushuntirish + 30 ta test. Yakuniy sinov milliy sertifikat uslubida qiyinroq savollardan tuzilgan. Progressingiz avtomatik saqlanadi.</p>
+<div class="stats"><div class="stat"><b id="totalTopics">78</b><small>mavzu</small></div><div class="stat"><b>150 min</b><small>tayyorgarlik vaqti</small></div><div class="stat"><b>45</b><small>yakuniy savol</small></div></div>
+</section>
+<div class="layout"><aside class="side"><h3>Bo‘limlar</h3><button class="navbtn active" data-view="explain">📖 Mavzular tushuntirishi</button><button class="navbtn" data-view="tests">📝 Mavzu testlari (30 ta)</button><button class="navbtn" data-view="final">🎯 45 talik milliy test</button><button class="navbtn" data-view="progress">📊 Natijalarim</button><hr style="border-color:var(--line);margin:16px 0"><h3>Mavzular ro‘yxati</h3><input class="search" id="search" placeholder="Mavzu qidirish..." style="width:100%;margin-bottom:8px"><div id="topicList" class="topiclist"></div></aside>
+<main class="content" id="main"></main></div>
+<footer>MATHPRO • O‘rganish, mashq qilish va natijani tekshirish</footer></div>
+<script>
+const topics = [{"section": "Arifmetika va algebra asoslari", "title": "Natural sonlar va ular ustida amallar"}, {"section": "Arifmetika va algebra asoslari", "title": "Bo‘linish belgilari, tub va murakkab sonlar"}, {"section": "Arifmetika va algebra asoslari", "title": "Sonlarni tub ko‘paytuvchilarga ajratish, EKUB va EKUK"}, {"section": "Arifmetika va algebra asoslari", "title": "Bo‘linuvchanlik. Sonning natural bo‘luvchilar soni va yig‘indisi"}, {"section": "Arifmetika va algebra asoslari", "title": "Qoldiqli bo‘lish. Oxirgi raqam"}, {"section": "Arifmetika va algebra asoslari", "title": "Oddiy kasrlar va ular ustida amallar"}, {"section": "Arifmetika va algebra asoslari", "title": "O‘nli kasrlar, davriy o‘nli kasrlar. Haqiqiy sonlar ustida amallar"}, {"section": "Arifmetika va algebra asoslari", "title": "Ratsional sonlar va ular ustida amallar"}, {"section": "Arifmetika va algebra asoslari", "title": "Nisbat, proporsiya, qism va foiz"}, {"section": "Arifmetika va algebra asoslari", "title": "Geometrik shakllar"}, {"section": "Arifmetika va algebra asoslari", "title": "Daraja va uning xossalari, darajali ifodalar (1-qism)"}, {"section": "Arifmetika va algebra asoslari", "title": "Daraja va uning xossalari, darajali ifodalar (2-qism)"}, {"section": "Arifmetika va algebra asoslari", "title": "O‘lchov birliklar. Birhadlar va algebraik ifodalar"}, {"section": "Arifmetika va algebra asoslari", "title": "Ko‘phadlar va ular ustida amallar"}, {"section": "Arifmetika va algebra asoslari", "title": "Qisqa ko‘paytirish formulalari (1-qism)"}, {"section": "Arifmetika va algebra asoslari", "title": "Qisqa ko‘paytirish formulalari (2-qism)"}, {"section": "Arifmetika va algebra asoslari", "title": "Ko‘paytuvchilarga ajratish (1-qism)"}, {"section": "Arifmetika va algebra asoslari", "title": "Ko‘paytuvchilarga ajratish (2-qism)"}, {"section": "Arifmetika va algebra asoslari", "title": "Algebraik kasrlar (1-qism)"}, {"section": "Arifmetika va algebra asoslari", "title": "Algebraik kasrlar (2-qism)"}, {"section": "Arifmetika va algebra asoslari", "title": "Chiziqli tenglamalar"}, {"section": "Arifmetika va algebra asoslari", "title": "Chiziqli tenglamalar sistemasi"}, {"section": "Arifmetika va algebra asoslari", "title": "Tenglama va tenglamalar sistemasi orqali yechiladigan matnli masalalar"}, {"section": "Arifmetika va algebra asoslari", "title": "Chiziqli tengsizlik va tengsizliklar sistemasi"}, {"section": "Arifmetika va algebra asoslari", "title": "Chiziqli funksiya, uning grafigi va xossalari"}, {"section": "Arifmetika va algebra asoslari", "title": "Arifmetik kvadrat ildiz va uning xossalari"}, {"section": "Arifmetika va algebra asoslari", "title": "Ildizli ifodalar"}, {"section": "Arifmetika va algebra asoslari", "title": "Kvadrat tenglama va uning ildizlari"}, {"section": "Arifmetika va algebra asoslari", "title": "Viyet teoremasi"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Ratsional tenglamalar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Ikkinchi va yuqori darajali tenglamalar sistemasi"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Ko‘phadlar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Ratsional tengsizliklar (1-qism)"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Ratsional tengsizliklar (2-qism)"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Kvadrat funksiya"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Parametrli tenglama va tengsizliklar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Modulli ifodalar va tenglamalar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Modulli tengsizliklar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Ratsional ko‘rsatkichli daraja va uning xossalari"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Irratsional tenglamalar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Irratsional tengsizliklar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Arifmetik progressiya"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Arifmetik progressiya yig‘indisi"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Geometrik progressiya"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Matnli masalalar (1-qism)"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Matnli masalalar (2-qism)"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Funksiya (1-qism)"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Funksiya (2-qism)"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Funksiya (3-qism)"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Ko‘rsatkichli tenglama"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Ko‘rsatkichli tengsizliklar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Logarifmlar: hisoblashga doir masalalar"}, {"section": "Algebra, funksiyalar va logarifmlar", "title": "Logarifmik shakl almashtirish"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Logarifmik funksiya va uning xossalari"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Logarifmik tenglamalar"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Logarifmik tengsizliklar"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Trigonometriya. Asosiy tushunchalar"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Trigonometrik funksiya qiymatlari"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Asosiy trigonometrik ayniyatlar"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Keltirish formulalari. Uchburchakda sinuslar va kosinuslar teoremasi"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Qo‘shish formulalari"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Ikkilangan burchak formulalari"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Yig‘indi va ko‘paytma uchun formulalar"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Yarim burchak formulalari"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Teskari trigonometrik funksiyalar"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Trigonometrik funksiyalar va ularning xossalari"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Trigonometrik tenglamalar (1-qism)"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Trigonometrik tenglamalar (2-qism)"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Trigonometrik tengsizliklar"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Hosila. Sodda funksiyalar hosilasi"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Murakkab funksiya hosilasi"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Funksiyani tekshirish"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Hosilaning geometrik va mexanik ma’nosi"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Boshlang‘ich funksiya va integral (1-qism)"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Boshlang‘ich funksiya va integral (2-qism)"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Aniq integral va egri chiziqli trapetsiya yuzi"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Kombinatorika"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "Kombinatorika va Nyuton binomi"}, {"section": "Trigonometriya, hosila, integral va kombinatorika", "title": "To‘plamlar va ehtimollar nazariyasi"}];
+
+// Expanded question banks (30+ per category, varied difficulty)
+const banks = {
+"arithmetic":[
+["36 va 48 sonlarining EKUBini toping.",["6","12","18","24"],1,"Umumiy tub ko‘paytuvchilarning eng kichik darajalari."],
+["3/4 + 1/8 ni hisoblang.",["4/12","7/8","1","5/8"],1,"Umumiy maxraj 8: 6/8+1/8=7/8."],
+["200 ning 15 foizi nechaga teng?",["15","20","30","35"],2,"200×0.15=30."],
+["1 dan 100 gacha tub sonlar nechta?",["20","25","24","26"],1,"25 ta tub son bor."],
+["2^10 ning oxirgi raqami?",["2","4","6","8"],2,"2,4,8,6 tsikli, 10/4=2 qoldiq 2 → 4."],
+["15 va 25 ning EKUKini toping.",["50","75","100","150"],1,"EKUK=75."],
+["0.25 ni oddiy kasrga aylantiring.",["1/2","1/4","1/5","2/5"],1,"0.25=1/4."],
+["120 ning 30% i nechaga teng?",["30","36","40","48"],1,"120×0.3=36."],
+["Sonning 20% i 40 bo‘lsa, sonning o‘zi?",["160","200","180","220"],1,"40/0.2=200."],
+["3/5 va 2/7 ning yig‘indisi?",["31/35","5/12","21/35","29/35"],0,"21/35+10/35=31/35."],
+["Tub sonlar: 17, 19, 21, 23 — qaysi biri murakkab?",["17","19","21","23"],2,"21=3×7."],
+["1 km necha metr?",["100","1000","10000","100000"],1,"1 km = 1000 m."],
+["48 ning natural bo‘luvchilari soni?",["8","10","12","9"],1,"1,2,3,4,6,8,12,16,24,48 — 10 ta."],
+["2/3 × 3/4 = ?",["1/2","6/12","1/4","3/4"],0,"2/4=1/2."],
+["Foiz: 250 ning 12%?",["25","30","35","40"],1,"250×0.12=30."],
+["EKUB(18,24)=?",["6","8","12","4"],0,"6."],
+["EKUK(8,12)=?",["24","36","48","16"],0,"24."],
+["0.6 + 0.4 = ?",["1","0.10","0.9","1.0"],0,"1."],
+["Son 5 ga bo‘linadi, oxirgi raqami?",["0 yoki 5","faqat 0","faqat 5","2 yoki 5"],0,"0 yoki 5."],
+["7/9 - 1/3 = ?",["4/9","2/9","5/9","3/9"],0,"7/9-3/9=4/9."],
+["100 ning 1% i?",["1","0.1","10","0.01"],0,"1."],
+["2^5 = ?",["16","32","64","128"],1,"32."],
+["Kasr 5/8 ni o‘nli kasrga?",["0.625","0.5","0.75","0.8"],0,"0.625."],
+["Natural sonlar ketma-ketligi: 1+2+3+...+10?",["50","55","45","60"],1,"55."],
+["Bo‘linish belgisi 9 ga: raqamlar yig‘indisi?",["9 ga bo‘linishi kerak","3 ga","5 ga","faqat juft"],0,"Raqamlar yig‘indisi 9 ga bo‘linsa."],
+["3.14 × 2 ≈ ?",["6.28","5.28","7.28","6.18"],0,"6.28."],
+["1/2 + 1/3 + 1/6 = ?",["1","5/6","2/3","1/2"],0,"3/6+2/6+1/6=1."],
+["Sonning kvadrati 81, son?",["7","8","9","10"],2,"9."],
+["0.001 ni kasrga?",["1/100","1/1000","1/10","1/10000"],1,"1/1000."],
+["Proporsiya: 2/3 = x/12, x=?",["6","8","9","7"],1,"x=8."]
+],
+"algebra":[
+["x + 7 = 19 tenglamani yeching.",["10","11","12","13"],2,"x=12."],
+["(a+b)² formulasi qaysi?",["a²+b²","a²+2ab+b²","a²−2ab+b²","2a+2b"],1,"a²+2ab+b²."],
+["x² − 5x + 6 = 0 tenglamaning ildizlari?",["1 va 6","−2 va −3","2 va 3","−1 va −6"],2,"(x-2)(x-3)=0."],
+["2x - 5 = 11, x=?",["6","7","8","9"],2,"2x=16, x=8."],
+["(a-b)² = ?",["a²-2ab+b²","a²+2ab+b²","a²-b²","(a+b)(a-b)"],0,"a²-2ab+b²."],
+["x² + 4x + 4 = 0, ildiz?",["-2","2","-4","0"],0,"(x+2)²=0, x=-2."],
+["3(x-2)=15, x=?",["5","6","7","8"],2,"x-2=5, x=7."],
+["a² - b² = ?",["(a+b)(a-b)","(a-b)²","a²+b²","2ab"],0,"(a+b)(a-b)."],
+["x/3 + 2 = 5, x=?",["6","9","12","15"],1,"x/3=3, x=9."],
+["Kvadrat tenglama diskriminanti D=b²-4ac.",["To‘g‘ri","Noto‘g‘ri","Faqat a=1 da","Faqat b=0 da"],0,"To‘g‘ri."],
+["2x + 3y = 12, x=3 bo‘lsa y=?",["2","1","3","4"],0,"6+3y=12, 3y=6, y=2."],
+["(x+3)(x-3)=?",["x²-9","x²+9","x²-6x+9","x²+6x+9"],0,"x²-9."],
+["x² - 9 = 0, ildizlar?",["3 va -3","9 va -9","3","0"],0,"±3."],
+["Ifoda: 5a - 3a + 2 = ?",["2a+2","8a+2","2a","5a"],0,"2a+2."],
+["Tenglama: 4x = 20, x=?",["4","5","6","3"],1,"5."],
+["(2a+1)² = ?",["4a²+4a+1","4a²+1","2a²+1","4a²+2a+1"],0,"4a²+4a+1."],
+["x + y = 10, x - y = 2, x=?",["6","4","8","5"],0,"Qo‘shib: 2x=12, x=6."],
+["Ko‘phad: 3x² + 2x - 1 darajasi?",["1","2","3","0"],1,"2."],
+["x² + 5x + 6 = 0, ildizlar?",["-2 va -3","2 va 3","1 va 6","-1 va -6"],0,"-2 va -3."],
+["Modul: |x| = 5, x=?",["5","-5","±5","0"],2,"±5."],
+["Chiziqli tengsizlik: 2x > 6, x>?",["2","3","4","1"],1,"x>3."],
+["Viyet: x² - 5x + 6=0, ildizlar yig‘indisi?",["5","6","-5","-6"],0,"5."],
+["(a+b)(a-b) + b² = ?",["a²","a²+b²","a²-2b²","2a²"],0,"a²."],
+["2(x+4)=18, x=?",["5","6","7","4"],0,"x+4=9, x=5."],
+["Algebraik kasr: (x²-1)/(x-1) = ? (x≠1)",["x+1","x-1","x²+1","1"],0,"x+1."],
+["Tenglama sistemasi: x+y=5, x-y=1, y=?",["2","3","1","4"],0,"y=2."],
+["x³ - 8 = 0, x=?",["2","-2","8","4"],0,"2."],
+["Ko‘paytuvchiga: x² + 2x + 1 = ?",["(x+1)²","(x-1)²","(x+2)²","x(x+2)"],0,"(x+1)²."],
+["Ifoda qiymati: a=2, 3a² - 4 = ?",["8","10","12","6"],0,"12-4=8."],
+["Daraja: (2³)² = ?",["32","64","16","8"],1,"2^6=64."]
+],
+"function":[
+["y = 2x + 3 da x=2, y=?",["5","6","7","8"],2,"4+3=7."],
+["y=x² parabola qanday ochiladi?",["Pastga","Yuqoriga","Chapga","O‘ngga"],1,"Yuqoriga (a>0)."],
+["Aniqlanish sohasi nima?",["Mumkin y qiymatlari","Mumkin x qiymatlari","Faqat ildizlar","Faqat musbat"],1,"Argumentlar to‘plami."],
+["y=x-1 grafigi qanday?",["Parabola","To‘g‘ri chiziq","Giperbola","Doira"],1,"Chiziqli."],
+["Funksiya y=|x| ning minimal qiymati?",["0","1","-1","yo‘q"],0,"0."],
+["y=1/x aniqlanish sohasi?",["x≠0","x>0","x<0","hammasi"],0,"x≠0."],
+["Kvadrat funksiya y=ax²+bx+c, a<0 bo‘lsa?",["Yuqoriga ochiladi","Pastga ochiladi","Chiziqli","Gorizontal"],1,"Pastga."],
+["y=2x-4, x=0 da y=?",["-4","4","0","2"],0,"-4."],
+["Funksiya grafigi y=x²+1 ning eng past nuqtasi?",["(0,1)","(0,0)","(1,2)","(1,0)"],0,"(0,1)."],
+["Chiziqli funksiya k=2 bo‘lsa, qiyalik?",["2","1/2","0","-2"],0,"Burchak koeffitsienti 2."],
+["y=x³ toq funksiya?",["Ha","Yo‘q","Faqat musbat","Faqat manfiy"],0,"Ha, f(-x)=-f(x)."],
+["Aniqlanish sohasi y=√x ?",["x≥0","x>0","x≠0","hammasi"],0,"x≥0."],
+["y=5 doimiy funksiya grafigi?",["Gorizontal chiziq","Vertikal","Parabola","Nuqta"],0,"Gorizontal."],
+["Funksiya y=x+3 ning x= -3 da qiymati?",["0","3","6","-3"],0,"0."],
+["Kvadrat funksiya uchi formulasi?",["x=-b/2a","x=b/2a","x=-b/a","x=c/a"],0,"x=-b/(2a)."],
+["y=|x-2| ning noli?",["0","1","2","-2"],2,"x=2."],
+["Funksiya o‘suvchi bo‘lishi uchun?",["Hosila musbat","Hosila manfiy","Hosila 0","Har doim"],0,"f'>0."],
+["y=x² - 4x + 3 ildizlari?",["1 va 3","-1 va -3","2 va 2","0 va 4"],0,"1 va 3."],
+["Chiziqli y=kx+b, b=3 bo‘lsa, y o‘qi kesishmasi?",["3","0","k","-3"],0,"(0,3)."],
+["Funksiya juft bo‘lsa?",["f(-x)=f(x)","f(-x)=-f(x)","f(0)=0","f(x)>0"],0,"f(-x)=f(x)."],
+["y=2^x ko‘rsatkichli?",["Ha","Yo‘q","Faqat natural","Faqat butun"],0,"Ha."],
+["y=x²+2x+1 ning minimal qiymati?",["0","1","-1","2"],0,"0, (x+1)²."],
+["Grafik y=1/x asimptotalari?",["x=0 va y=0","x=1","y=1","yo‘q"],0,"Ikkalasi."],
+["Funksiya y=3x-6, x=4 da y=?",["6","8","4","2"],0,"6."],
+["Kvadrat funksiya a=1, b=0, c=-4, uchi?",["(0,-4)","(0,4)","(2,-4)","(-2,0)"],0,"(0,-4)."],
+["y=√(x-1) aniqlanish sohasi?",["x≥1","x>1","x≥0","x≠1"],0,"x≥1."],
+["Doimiy funksiya hosilasi?",["0","1","x","yo‘q"],0,"0."],
+["y=x³+1 ning x=1 da qiymati?",["1","2","0","8"],1,"2."],
+["Funksiya kamayuvchi: y=-2x+5 ?",["Ha","Yo‘q","Faqat x>0","Faqat x<0"],0,"Ha, k<0."],
+["y=|x|+|x-1| ning minimal qiymati?",["0","1","0.5","2"],1,"1 (x 0 va 1 orasida)."]
+],
+"trig":[
+["sin²x + cos²x = ?",["0","1","2","tan x"],1,"1."],
+["sin 30° = ?",["1","√3/2","1/2","0"],2,"1/2."],
+["tan x = ?",["cos/sin","sin/cos","1/sin","1/cos"],1,"sin/cos."],
+["cos 60° = ?",["1/2","√3/2","1","0"],0,"1/2."],
+["sin 90° = ?",["0","1","-1","1/2"],1,"1."],
+["cos 0° = ?",["0","1","-1","√2/2"],1,"1."],
+["tan 45° = ?",["0","1","√3","yo‘q"],1,"1."],
+["sin(90°-α) = ?",["sin α","cos α","-sin α","-cos α"],1,"cos α."],
+["2sin x cos x = ?",["sin 2x","cos 2x","tan 2x","1"],0,"sin 2x."],
+["sin²x - cos²x = ?",["cos 2x","-cos 2x","sin 2x","tan 2x"],1,"-cos 2x."],
+["sin 180° = ?",["0","1","-1","1/2"],0,"0."],
+["cos 90° = ?",["0","1","-1","√2/2"],0,"0."],
+["tan 0° = ?",["0","1","yo‘q","√3"],0,"0."],
+["sin(-α) = ?",["sin α","-sin α","cos α","-cos α"],1,"-sin α."],
+["cos(-α) = ?",["cos α","-cos α","sin α","-sin α"],0,"cos α."],
+["sin 45° = ?",["√2/2","1/2","√3/2","1"],0,"√2/2."],
+["cos 45° = ?",["√2/2","1/2","√3/2","1"],0,"√2/2."],
+["1 + tan²x = ?",["sec²x","csc²x","1","sin²x"],0,"sec²x."],
+["sin 0° = ?",["0","1","-1","1/2"],0,"0."],
+["cos 180° = ?",["1","-1","0","1/2"],1,"-1."],
+["Yarim burchak: sin(α/2) = ±√((1-cosα)/2)",["To‘g‘ri","Noto‘g‘ri","Faqat α>0","Faqat α<90"],0,"To‘g‘ri."],
+["sin x = 1/2, x=?",["30°+360°k","60°","45°","90°"],0,"30° + 360°k yoki 150° +360°k."],
+["cos x = 0, x=?",["90°+180°k","0°","45°","30°"],0,"90° + 180°k."],
+["tan x = 1, x=?",["45°+180°k","90°","0°","30°"],0,"45° + 180°k."],
+["sin 2x = 2 sin x cos x",["To‘g‘ri","Noto‘g‘ri","Faqat x=0","Faqat x=45"],0,"To‘g‘ri."],
+["cos 2x = cos²x - sin²x",["To‘g‘ri","Noto‘g‘ri","Faqat 2x=0","Yo‘q"],0,"To‘g‘ri."],
+["sin(α+β)=sinαcosβ + cosαsinβ",["To‘g‘ri","Noto‘g‘ri","Faqat α=β","Yo‘q"],0,"To‘g‘ri."],
+["π radian = ?",["180°","90°","360°","45°"],0,"180°."],
+["sin(π/6) = ?",["1/2","√3/2","√2/2","1"],0,"1/2."],
+["cos(π/3) = ?",["1/2","√3/2","1","0"],0,"1/2."]
+],
+"calculus":[
+["f(x)=x³ bo‘lsa, f'(x)=?",["x²","2x","3x²","3x"],2,"3x²."],
+["f(x)=2x bo‘lsa, boshlang‘ich funksiya?",["x²","2x²","x","2"],0,"x² + C."],
+["Hosilaning geometrik ma’nosi?",["Yuza","Urinma qiyaligi","Hajm","Perimetr"],1,"Urinma burchak koeffitsienti."],
+["(x^n)' = ?",["n x^{n-1}","x^{n-1}","n x^n","x^n"],0,"n x^{n-1}."],
+["(c)' = ? (doimiy)",["0","c","1","x"],0,"0."],
+["(sin x)' = ?",["cos x","-cos x","sin x","-sin x"],0,"cos x."],
+["(cos x)' = ?",["-sin x","sin x","cos x","-cos x"],0,"-sin x."],
+["∫x dx = ?",["x²/2 + C","x² + C","2x + C","x + C"],0,"x²/2 + C."],
+["∫x² dx = ?",["x³/3 + C","x³ + C","2x + C","x² + C"],0,"x³/3 + C."],
+["f(x)=x²+3x, f'(x)=?",["2x+3","x+3","2x","x²"],0,"2x+3."],
+["Aniq integral ∫_0^1 2x dx = ?",["1","2","0","4"],0,"[x²]_0^1=1."],
+["Hosila f'(x)>0 bo‘lsa, funksiya?",["O‘suvchi","Kamayuvchi","Doimiy","Yo‘q"],0,"O‘suvchi."],
+["(e^x)' = ?",["e^x","x e^{x-1}","1","e^{x-1}"],0,"e^x."],
+["(ln x)' = ?",["1/x","x","ln x","1"],0,"1/x."],
+["∫1/x dx = ?",["ln|x| + C","1/x² + C","x + C","ln x + C"],0,"ln|x| + C."],
+["f(x)=5, f'(x)=?",["0","5","1","x"],0,"0."],
+["(2x+1)' = ?",["2","2x","1","0"],0,"2."],
+["Trapetsiya yuzi aniq integral bilan?",["Ha","Yo‘q","Faqat to‘g‘ri burchakli","Faqat kvadrat"],0,"Ha."],
+["f''(x) ikkinchi hosila nima uchun?",["Egilish nuqtasi","Faqat o‘sish","Faqat kamayish","Yo‘q"],0,"Konveks/konkav va egilish."],
+["∫_a^b f(x)dx = F(b)-F(a)",["Nyuton-Leybnits","Faqat Nyuton","Faqat Leybnits","Yo‘q"],0,"Nyuton-Leybnits formulasi."],
+["(x^4)' = ?",["4x³","x³","4x","x^5"],0,"4x³."],
+["∫sin x dx = ?",["-cos x + C","cos x + C","sin x + C","-sin x + C"],0,"-cos x + C."],
+["∫cos x dx = ?",["sin x + C","-sin x + C","cos x + C","-cos x + C"],0,"sin x + C."],
+["f(x)=x²-4x+3, f'(2)=?",["0","2","4","-2"],0,"4-4=0."],
+["Minimal qiymat f'(x)=0 va f''>0 da?",["Lokal min","Lokal max","Yo‘q","Doimiy"],0,"Lokal min."],
+["(1/x)' = ?",["-1/x²","1/x²","-1/x","1/x"],0,"-1/x²."],
+["∫_0^2 x dx = ?",["2","4","1","0"],0,"[x²/2]_0^2=2."],
+["Hosila mexanik ma’nosi?",["Tezlik","Yo‘l","Tezlanish","Kuch"],0,"Tezlik."],
+["(x e^x)' = ?",["e^x + x e^x","e^x","x e^x","e^{x+1}"],0,"e^x(1+x)."],
+["Aniq integral manfiy bo‘lishi mumkinmi?",["Ha (funksiya manfiy)","Yo‘q","Faqat musbat","Faqat 0"],0,"Ha, agar funksiya manfiy bo‘lsa."]
+],
+"probability":[
+["Tanga bir marta, gerb ehtimoli?",["0","1/4","1/2","1"],2,"1/2."],
+["5 ta kitobni joylashtirish?",["25","60","100","120"],3,"5!=120."],
+["A∪B nima?",["Kesishma","Birlashma","Ayirma","To‘ldiruvchi"],1,"Birlashma."],
+["P(A)=m/n (teng imkoniyatli)?",["To‘g‘ri","Noto‘g‘ri","Faqat n=1","Faqat m=n"],0,"To‘g‘ri."],
+["2 ta zar, yig‘indi 7 ehtimoli?",["1/6","1/12","1/36","6/36"],0,"6/36=1/6."],
+["n! = n×(n-1)×...×1",["To‘g‘ri","Noto‘g‘ri","Faqat juft","Faqat toq"],0,"To‘g‘ri."],
+["C(n,k) kombinatsiya formulasi?",["n!/(k!(n-k)!)","n!/k!","n^k","k^n"],0,"n!/(k!(n-k)!)."],
+["A va B mustaqil, P(A va B)=?",["P(A)P(B)","P(A)+P(B)","P(A)-P(B)","1"],0,"Ko‘paytma."],
+["To‘ldiruvchi hodisa P(A')=?",["1-P(A)","P(A)","0","1"],0,"1-P(A)."],
+["3 ta tanga, hammasi gerb?",["1/8","1/4","1/2","3/8"],0,"1/8."],
+["Permutatsiya P_n = ?",["n!","n","n²","2n"],0,"n!."],
+["To‘plam A∩B kesishma?",["Ha","Yo‘q","Birlashma","Ayirma"],0,"Ha."],
+["Ehtimol 0 ≤ P ≤ 1?",["To‘g‘ri","Noto‘g‘ri","Faqat 0","Faqat 1"],0,"To‘g‘ri."],
+["4 ta odamdan 2 tasini tanlash?",["6","8","12","4"],0,"C(4,2)=6."],
+["A∪B = A + B - A∩B (soni)?",["To‘g‘ri","Noto‘g‘ri","Faqat cheksiz","Yo‘q"],0,"To‘g‘ri (inclusion)."],
+["Zar tashlash, 6 tushish?",["1/6","1/2","1/3","1/12"],0,"1/6."],
+["Nyuton binomi (a+b)^n ?",["∑ C(n,k) a^{n-k} b^k","a^n + b^n","(a+b)n","n(a+b)"],0,"Binom formulasi."],
+["Mustaqil hodisalar?",["Birining yuz berishi ikkinchisiga ta’sir qilmaydi","Har doim birga","Hech qachon","Faqat teng"],0,"Ta’sir qilmaydi."],
+["2 ta harf, necha joylashtirish?",["2","1","4","3"],0,"2! =2."],
+["P(A yoki B) = P(A)+P(B)-P(A va B)",["To‘g‘ri","Noto‘g‘ri","Faqat mustaqil","Yo‘q"],0,"To‘g‘ri."],
+["To‘plam bo‘sh ∅ ehtimoli?",["0","1","1/2","yo‘q"],0,"0."],
+["C(5,1)=?",["5","10","1","20"],0,"5."],
+["C(5,5)=?",["1","5","0","120"],0,"1."],
+["Ehtimollar yig‘indisi barcha natijalar?",["1","0","n","m"],0,"1."],
+["3! = ?",["6","3","9","1"],0,"6."],
+["To‘plamlar: A⊂B bo‘lsa?",["A ning hamma elementi B da","B ning hamma A da","Teng","Kesishmaydi"],0,"A ⊂ B."],
+["Tanga 3 marta, kamida bitta gerb?",["7/8","1/8","1/2","3/8"],0,"1 - 1/8 =7/8."],
+["Kombinatorika asosiy qoidalari: qo‘shish va ko‘paytirish?",["Ha","Yo‘q","Faqat qo‘shish","Faqat ko‘paytirish"],0,"Ha."],
+["P(A)=1 bo‘lsa, hodisa?",["Ishonchli","Mumkin emas","Tasodifiy","Yo‘q"],0,"Ishonchli."],
+["4! = ?",["24","12","6","48"],0,"24."]
+],
+"generic":[
+["Agar a=4 bo‘lsa, 3a−2 = ?",["8","10","12","14"],1,"12-2=10."],
+["Masalani yechishda birinchi nima?",["Shartni tahlil qilish","Javobni taxmin","Birliklarni o‘chirish","Tasodifiy"],0,"Shartni o‘qish."],
+["2(3+4)=?",["14","10","12","8"],0,"2×7=14."],
+["5+3×2=?",["11","16","10","13"],0,"5+6=11."],
+["(2+3)²=?",["25","10","13","7"],0,"25."],
+["10 ning kvadrat ildizi?",["3","√10","10","5"],1,"≈3.16, lekin √10."],
+["Agar x>0, √(x²)=?",["x","-x","|x|","x²"],2,"|x|."],
+["2^0 = ?",["0","1","2","yo‘q"],1,"1."],
+["0! = ?",["0","1","yo‘q","2"],1,"1."],
+["1/0 nima?",["0","1","∞","aniqlanmagan"],3,"Aniqlanmagan."],
+["Musbat sonning moduli o‘zi?",["Ha","Yo‘q","Faqat butun","Faqat kasr"],0,"Ha."],
+["Manfiy sonning moduli musbat?",["Ha","Yo‘q","0","o‘zi"],0,"Ha."],
+["Agar a=b, a-b=?",["0","1","a","b"],0,"0."],
+["Ko‘paytirish kommutativ?",["a×b=b×a","a×b≠b×a","Faqat a=1","Yo‘q"],0,"Ha."],
+["Qo‘shish assotsiativ?",["(a+b)+c=a+(b+c)","a+b≠b+a","Yo‘q","Faqat a=0"],0,"Ha."],
+["Nolni istalgan songa ko‘paytirish?",["0","sonning o‘zi","1","yo‘q"],0,"0."],
+["Istalgan sonni 1 ga ko‘paytirish?",["O‘zi","1","0","yo‘q"],0,"O‘zi."],
+["Agar x=2, 2x+1=?",["5","4","3","6"],0,"5."],
+["Tenglama ikki tomonini bir xil songa qo‘shish mumkin?",["Ha","Yo‘q","Faqat musbat","Faqat manfiy"],0,"Ha."],
+["Nolga bo‘lish mumkinmi?",["Yo‘q","Ha","Faqat natural","Faqat kasr"],0,"Yo‘q."],
+["Kasrni qisqartirish: 4/6=?",["2/3","1/2","3/4","1/3"],0,"2/3."],
+["O‘nli kasr 0.5 = ?",["1/2","1/5","5/10","2/4"],0,"1/2."],
+["Foiz 100% = butun?",["Ha","Yo‘q","50%","0%"],0,"Ha."],
+["Agar a>b, a-b>0?",["Ha","Yo‘q","=0","<0"],0,"Ha."],
+["Kvadrat ildiz faqat musbat?",["Asosiy qiymat musbat","Har doim manfiy","0","Yo‘q"],0,"Asosiy qiymat ≥0."],
+["2×3×4=?",["24","12","20","18"],0,"24."],
+["10% = 0.1?",["Ha","Yo‘q","1","10"],0,"Ha."],
+["Agar P(A)=0.3, P(A')=?",["0.7","0.3","1","0"],0,"0.7."],
+["Progressiya arifmetik farq d doimiy?",["Ha","Yo‘q","Faqat birinchi","Yo‘q"],0,"Ha."],
+["Geometrik progressiya maxraj q doimiy?",["Ha","Yo‘q","Faqat a1","Yo‘q"],0,"Ha."]
+]
+};
+
+function category(t){
+  let s=(t.title+" "+t.section).toLowerCase();
+  if(/trigon|sinus|kosinus|burchak|yarim burchak|qo‘shish formul|yig‘indi va ko‘paytma|teskari trig/.test(s))return"trig";
+  if(/hosila|integral|boshlang‘ich funksiya|trapetsiya yuzi|geometrik va mexanik/.test(s))return"calculus";
+  if(/kombinatorika|ehtimol|to‘plam/.test(s))return"probability";
+  if(/natural son|bo‘lin|tub |ekub|ekuk|kasr|foiz|nisbat|qoldiq|o‘lchov|geometrik shakl/.test(s))return"arithmetic";
+  if(/funksiya|tenglama|tengsizlik|ko‘phad|daraja|ildiz|kasr|progressiya|logarifm|parametr|modul|ifoda|viyet|ko‘paytuv|chiziqli/.test(s))return"algebra";
+  return"generic";
+}
+
+
+function getVideoLink(title, c){
+  const t = title.toLowerCase();
+  // Specific mappings (ishlaydigan videolar)
+  if(t.includes('natural son') || t.includes('tub va murakkab')) return 'https://www.youtube.com/watch?v=DuLr0MpNTMw';
+  if(t.includes('ekub') || t.includes('ekuk') || t.includes('tub ko‘paytuv')) return 'https://www.youtube.com/watch?v=yLPO4EbcBTI';
+  if(t.includes('foiz') || t.includes('nisbat') || t.includes('proporsiya')) return 'https://www.youtube.com/watch?v=jMnmQaLh2-A';
+  if(t.includes('kasr')) return 'https://www.youtube.com/watch?v=8wI6pF55Ky4';
+  if(t.includes('qoldiq') || t.includes('oxirgi raqam')) return 'https://www.youtube.com/watch?v=wWLtjfQUMBk';
+  if(t.includes('trigonometrik tenglama')) return 'https://www.youtube.com/watch?v=MVVZprNW_1o';
+  if(t.includes('trigonometriya') || t.includes('sinus') || t.includes('kosinus') || t.includes('burchak')) return 'https://www.youtube.com/watch?v=KU91LB8QgLg';
+  if(t.includes('hosila')) return 'https://www.youtube.com/watch?v=sJuO4Gs2kd0';
+  if(t.includes('integral')) return 'https://www.youtube.com/watch?v=SKgbF5xsgjg';
+  if(t.includes('logarifm')) return 'https://www.youtube.com/watch?v=hC64X18mdVo';
+  if(t.includes('kvadrat tenglama') || t.includes('viyet')) return 'https://www.youtube.com/watch?v=g0tjEgRrDBM';
+  if(t.includes('progressiya')) return 'https://www.youtube.com/watch?v=Ej29XMBG6sg';
+  if(t.includes('kombinatorika') || t.includes('ehtimol') || t.includes('to‘plam')) return 'https://www.youtube.com/watch?v=TUobiBojS-U';
+  if(t.includes('funksiya')) return 'https://www.youtube.com/watch?v=GNzMNYumm4g';
+  if(t.includes('ko‘rsatkichli')) return 'https://www.youtube.com/watch?v=M7Jqgj5Orb8';
+  // Category defaults
+  if(c==='trig') return 'https://www.youtube.com/watch?v=MVVZprNW_1o';
+  if(c==='calculus') return 'https://www.youtube.com/watch?v=sJuO4Gs2kd0';
+  if(c==='probability') return 'https://www.youtube.com/watch?v=TUobiBojS-U';
+  if(c==='arithmetic') return 'https://www.youtube.com/watch?v=DuLr0MpNTMw';
+  return 'https://www.youtube.com/watch?v=g0tjEgRrDBM';
+}
+
+function lesson(t){
+  const c=category(t), title=t.title;
+  const detailed = {
+    "Natural sonlar": "Natural sonlar — 1, 2, 3, 4, ... ketma-ketligi. Ular ustida qo‘shish, ayirish, ko‘paytirish va qoldiqsiz bo‘lish amallari bajariladi. Amallar tartibi: avval qavs, keyin daraja va ildiz, so‘ng ko‘paytirish/bo‘lish, oxirida qo‘shish/ayirish.",
+    "EKUB": "EKUB (eng katta umumiy bo‘luvchi) — ikki yoki undan ortiq sonni bo‘ladigan eng katta natural son. Tub ko‘paytuvchilarga ajratib, umumiy eng kichik darajalarni olamiz.",
+    "EKUK": "EKUK (eng kichik umumiy karrali) — ikkala sonning ham karrali bo‘lgan eng kichik natural son. Tub ko‘paytuvchilarning eng katta darajalarini olamiz.",
+    "Foiz": "Foiz — sonning yuzdan bir qismi. p% = p/100. Sonning p foizi = son × p/100. Foizni topish, foizga oshirish/kamaytirish masalalari ko‘p uchraydi.",
+    "Kvadrat tenglama": "ax² + bx + c = 0 shaklidagi tenglama. Diskriminant D = b² − 4ac. D > 0 bo‘lsa ikki ildiz, D = 0 bo‘lsa bitta, D < 0 bo‘lsa haqiqiy ildiz yo‘q. Ildizlar: [−b ± √D] / (2a).",
+    "Viyet": "x² + px + q = 0 tenglamada ildizlar yig‘indisi = −p, ko‘paytmasi = q.",
+    "Trigonometriya": "Sinus, kosinus, tangens va kotangens asosiy funksiyalar. Asosiy ayniyat: sin²x + cos²x = 1. 0°, 30°, 45°, 60°, 90° qiymatlarini yodlash muhim.",
+    "Hosila": "Hosila — funksiyaning o‘zgarish tezligi. (xⁿ)′ = n·xⁿ⁻¹. Geometrik ma’nosi — urinma to‘g‘ri chiziqning burchak koeffitsienti.",
+    "Integral": "Aniqmas integral — boshlang‘ich funksiya. Aniq integral — yuzani hisoblash (Nyuton-Leybnits formulasi).",
+    "Kombinatorika": "Variantlarni sanash. Permutatsiya: n!. Kombinatsiya: C(n,k) = n! / (k!(n−k)!).",
+    "Ehtimol": "Klassik ehtimol: P(A) = qulay natijalar soni / jami natijalar soni. 0 ≤ P(A) ≤ 1."
+  };
+
+  let intro = detailed[title] || "Bu mavzuda asosiy tushunchalar, formulalar va ularni qo‘llash o‘rganiladi. Avval ta’rifni tushunib oling, keyin formulalarni yodlang va misollar yeching.";
+  for(let key in detailed){
+    if(title.toLowerCase().includes(key.toLowerCase())) intro = detailed[key];
+  }
+
+  const formulaBlocks = {
+    arithmetic: `<b>Asosiy formulalar:</b><br>
+• Amallar tartibi: ( ) → daraja/ildiz → ×/÷ → +/−<br>
+• Foiz: p% = p/100;  sonning p% i = son × p/100<br>
+• EKUB: umumiy tub ko‘paytuvchilarning eng kichik darajalari<br>
+• EKUK: barcha tub ko‘paytuvchilarning eng katta darajalari<br>
+• Qoldiqli bo‘lish: a = b·q + r (0 ≤ r < b)`,
+    algebra: `<b>Asosiy formulalar:</b><br>
+• Kvadrat tenglama: D = b² − 4ac;  x = [−b ± √D]/(2a)<br>
+• Viyet teoremasi: x₁ + x₂ = −p,  x₁·x₂ = q (x² + px + q = 0)<br>
+• (a+b)² = a² + 2ab + b²<br>
+• (a−b)² = a² − 2ab + b²<br>
+• a² − b² = (a−b)(a+b)<br>
+• Modul: |x| = x (x≥0),  |x| = −x (x<0)`,
+    function: `<b>Asosiy formulalar:</b><br>
+• Chiziqli: y = kx + b<br>
+• Kvadrat: y = ax² + bx + c;  uchi x = −b/(2a)<br>
+• Aniqlanish sohasi va qiymatlar sohasi<br>
+• Funksiya o‘sishi/kamayishi`,
+    trig: `<b>Asosiy formulalar:</b><br>
+• sin²x + cos²x = 1<br>
+• tan x = sin x / cos x<br>
+• sin(2x) = 2 sin x cos x<br>
+• cos(2x) = cos²x − sin²x = 2cos²x − 1 = 1 − 2sin²x<br>
+• sin(a±b) = sin a cos b ± cos a sin b<br>
+• cos(a±b) = cos a cos b ∓ sin a sin b<br>
+• 0°, 30°, 45°, 60°, 90° qiymatlari`,
+    calculus: `<b>Asosiy formulalar:</b><br>
+• (xⁿ)′ = n·xⁿ⁻¹<br>
+• (sin x)′ = cos x;  (cos x)′ = −sin x<br>
+• (eˣ)′ = eˣ;  (ln x)′ = 1/x<br>
+• ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C  (n ≠ −1)<br>
+• Aniq integral: ∫ₐᵇ f(x) dx = F(b) − F(a)`,
+    probability: `<b>Asosiy formulalar:</b><br>
+• P(A) = m/n<br>
+• Permutatsiya: Pₙ = n!<br>
+• Kombinatsiya: C(n,k) = n! / (k!(n−k)!)<br>
+• Mustaqil hodisalar: P(A va B) = P(A)·P(B)`,
+    generic: `<b>Umumiy yondashuv:</b><br>1. Shartni diqqat bilan o‘qing<br>2. Kerakli formulani tanlang<br>3. Hisoblang<br>4. Javobni tekshiring`
+  };
+
+  const formulas = formulaBlocks[c] || formulaBlocks.generic;
+
+  return `<p class="lead">${intro}</p>
+  <div class="note"><b>Kerakli formulalar</b><br>${formulas}</div>
+  <div class="card"><h3>Qanday ishlash kerak?</h3>
+  <p class="muted">1. Mavzu ta’rifini tushunib oling.<br>
+  2. Yuqoridagi formulalarni yodlang yoki yoningizda saqlang.<br>
+  3. Namunaviy misollarni mustaqil qayta yeching.<br>
+  4. Keyin 30 ta testni bajarib, xatolaringizni tahlil qiling.</p></div>
+  <a class="video" target="_blank" rel="noopener" href="${getVideoLink(title, c)}">▶ YouTube’da ushbu mavzu bo‘yicha darsni ko‘rish ↗</a>`;
+}
+
+function quizFor(t){
+  let b=banks[category(t)]||banks.generic;
+  // Take up to 30, shuffle
+  let qs = [...b];
+  for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
+  return qs.slice(0,30);
+}
+
+function showTopic(){
+  let t=topics[active];
+  main.innerHTML=`<div class="section-title">${t.section}</div><h2 class="lesson-title">${active+1}. ${t.title}</h2><div class="pill">Dars</div>${lesson(t)}
+  <div class="card" style="text-align:center;padding:30px 20px">
+    <h3>Mavzuni o‘qib chiqdingizmi?</h3>
+    <p class="muted">Endi bilimingizni 30 ta test bilan tekshiring.</p>
+    <button class="btn green" style="font-size:16px;padding:14px 28px;margin-top:10px" onclick="startTopicQuiz()">📝 Testni boshlash</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px">
+    <button class="btn secondary" ${active===0?"disabled":""} onclick="goTopic(${active-1})">← Oldingi mavzu</button>
+    <button class="btn" onclick="goTopic(${Math.min(active+1,topics.length-1)})">Keyingi mavzu →</button>
+  </div>`;
+}
+
+function startTopicQuiz(){
+  let t=topics[active];
+  currentQuiz=quizFor(t);
+  main.innerHTML=`<div class="section-title">${t.section}</div><h2 class="lesson-title">${active+1}. ${t.title} — Test</h2>
+  <div class="card"><h3>📝 Mavzu testi (30 ta)</h3><p class="muted">Har bir savol uchun bitta javobni belgilang. Savollar har safar aralashadi.</p>
+  <form id="topicForm">${currentQuiz.map((q,i)=>`<div class="quizq"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}) ${o}</label>`).join("")}</div>`).join("")}
+  <button class="btn green" type="submit">Testni tekshirish</button><div id="topicResult"></div></form></div>
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn secondary" onclick="showTopic()">← Darsga qaytish</button>
+    <button class="btn" onclick="goTopic(${Math.min(active+1,topics.length-1)})">Keyingi mavzu →</button>
+  </div>`;
+  document.getElementById("topicForm").onsubmit=e=>{
+    e.preventDefault();
+    let correct=0,missing=0;
+    currentQuiz.forEach((q,i)=>{let a=e.target.querySelector(`input[name=q${i}]:checked`);if(!a)missing++;else if(+a.value===q[2])correct++});
+    let pct=Math.round(correct/currentQuiz.length*100);
+    scores[active]=pct;
+    saveScores();
+    document.getElementById("topicResult").innerHTML=`<div class="result ${correct<currentQuiz.length*0.6?'bad':''}">Natija: ${correct}/${currentQuiz.length} (${pct}%). ${missing?missing+" ta savol javobsiz.":""}<br>${currentQuiz.map((q,i)=>`<p>${i+1}. To‘g‘ri: ${String.fromCharCode(65+q[2])} — ${q[3]}</p>`).join("")}</div>`;
+  };
+}
+
+function goTopic(i){active=i;renderList(document.getElementById("search").value);showTopic()}
+
+// Harder final test questions (MS style)
+const finalBank = [
+  ["1+2+3+...+20 yig‘indisi?",["190","210","200","220"],1,"S=n(n+1)/2=210."],
+  ["EKUB(84,126)=?",["14","21","42","28"],2,"42."],
+  ["EKUK(12,18)=?",["36","72","24","48"],0,"36."],
+  ["250 ning 18% i?",["40","45","50","35"],1,"45."],
+  ["Sonning 35% i 70. Son?",["200","180","250","210"],0,"200."],
+  ["x² − 7x + 12 = 0 ildizlari?",["3 va 4","2 va 6","1 va 12","−3 va −4"],0,"3 va 4."],
+  ["x² + 5x + 6 = 0, Viyet bo‘yicha x₁+x₂=?",["−5","5","6","−6"],0,"−5."],
+  ["(3x−2)(3x+2)=?",["9x²−4","9x²+4","9x²−6x+4","9x²−12x+4"],0,"9x²−4."],
+  ["|2x−6|=8, x=?",["7 yoki −1","7","−1","3"],0,"7 yoki −1."],
+  ["y=3x−4, x=5 da y=?",["11","15","9","12"],0,"11."],
+  ["y=x²−6x+8 uchi x=?",["3","2","4","6"],0,"−b/2a=3."],
+  ["sin 30° + cos 60° = ?",["1","0.5","1.5","0"],0,"0.5+0.5=1."],
+  ["sin²x + cos²x = ?",["0","1","2","tan x"],1,"1."],
+  ["sin 2x = ?",["2sin x cos x","sin x cos x","2sin x","cos 2x"],0,"2sin cos."],
+  ["tan 45° = ?",["0","1","√3","yo‘q"],1,"1."],
+  ["log₂ 32 = ?",["4","5","6","3"],1,"5."],
+  ["2ˣ = 32, x=?",["4","5","6","3"],1,"5."],
+  ["Arifmetik progressiya a₁=5, d=4, a₆=?",["25","21","29","17"],0,"5+5·4=25."],
+  ["Geometrik progressiya b₁=2, q=3, b₅=?",["162","81","243","54"],0,"2·81=162."],
+  ["f(x)=x³−2x, f'(x)=?",["3x²−2","3x²","x²−2","3x−2"],0,"3x²−2."],
+  ["∫ 4x³ dx = ?",["x⁴+C","4x⁴+C","x³+C","12x²+C"],0,"x⁴+C."],
+  ["∫₀¹ 2x dx = ?",["1","2","0","0.5"],0,"[x²]₀¹=1."],
+  ["5! = ?",["100","120","60","24"],1,"120."],
+  ["C(6,2)=?",["15","12","30","20"],0,"15."],
+  ["Tanga ikki marta tashlanganda ikkala gerb ehtimoli?",["1/2","1/4","1/8","1"],1,"1/4."],
+  ["1 dan 100 gacha tub sonlar nechta?",["25","20","30","15"],0,"25 ta."],
+  ["Kub qirrasi 6 sm, hajmi?",["216","36","144","72"],0,"216 sm³."],
+  ["To‘g‘ri to‘rtburchak 8×5, diagonali?",["√89","√41","13","√64"],0,"√(64+25)=√89."],
+  ["(a+b)³ = ?",["a³+3a²b+3ab²+b³","a³+b³","a³+3ab+b³","a³+2ab+b³"],0,"a³+3a²b+3ab²+b³."],
+  ["x+y=8, xy=15, x va y?",["3 va 5","2 va 6","1 va 7","4 va 4"],0,"3 va 5."],
+  ["sin x = √3/2, x=?",["60°+360°k","30°","90°","45°"],0,"60° yoki 120°."],
+  ["cos 2x = 2cos²x − 1",["To‘g‘ri","Noto‘g‘ri","Faqat x=0","Faqat x=45°"],0,"To‘g‘ri."],
+  ["limₓ→0 (sin x)/x = ?",["0","1","∞","yo‘q"],1,"1."],
+  ["f(x)=eˣ, f'(x)=?",["eˣ","x eˣ","1/x","ln x"],0,"eˣ."],
+  ["∫ (1/x) dx = ?",["ln|x|+C","1/x²+C","x+C","eˣ+C"],0,"ln|x|+C."],
+  ["P(A)=0.3, P(A emas)=?",["0.7","0.3","1","0"],0,"0.7."],
+  ["n=4, P₄=?",["24","12","16","8"],0,"24."],
+  ["Sonning 20% ga oshirilsa 240 bo‘ladi. Asl son?",["200","180","220","250"],0,"200."],
+  ["x² − 9 = 0, x=?",["3 va −3","3","−3","9"],0,"±3."],
+  ["y=2ˣ, x=3 da y=?",["6","8","9","4"],1,"8."],
+  ["tan x = √3, x=?",["60°+180°k","30°","45°","90°"],0,"60° + 180°k."],
+  ["∫₀² 3x² dx = ?",["8","4","12","6"],0,"[x³]₀²=8."],
+  ["C(5,3)=?",["10","15","20","5"],0,"10."],
+  ["Ikki zar tashlanganda yig‘indi 7 ehtimoli?",["1/6","1/12","1/36","1/9"],0,"6/36=1/6."],
+  ["Arifmetik progressiya a₁=3, a₅=15, d=?",["3","4","2","5"],0,"(15−3)/4=3."]
+];
+
+function showExplain(){
+  let html = '<div class="section-title">Mavzular tushuntirishi</div><h2 class="lesson-title">Chuqur izoh va formulalar</h2><p class="lead">Har bir mavzuni oddiy tilda tushuntirish va kerakli barcha formulalar.</p>';
+  topics.forEach((t,i)=>{
+    const c = category(t);
+    const blocks = {
+      arithmetic: `<b>Nima bu?</b> Sonlar ustida amallar va ularning xossalari.<br><b>Formulalar:</b><br>• Amallar tartibi: qavs → daraja → ×/÷ → +/−<br>• Foiz: p% = p/100; sonning p% i = son × p/100<br>• EKUB: umumiy eng kichik darajalar<br>• EKUK: barcha eng katta darajalar`,
+      algebra: `<b>Nima bu?</b> Tenglamalar va ifodalarni soddalashtirish.<br><b>Formulalar:</b><br>• Kvadrat: D=b²−4ac, x=[−b±√D]/(2a)<br>• Viyet: yig‘indi=−p, ko‘paytma=q<br>• (a+b)²=a²+2ab+b²<br>• a²−b²=(a−b)(a+b)`,
+      function: `<b>Nima bu?</b> O‘zgaruvchi qiymatlar orasidagi bog‘liqlik.<br><b>Formulalar:</b><br>• Chiziqli: y=kx+b<br>• Kvadrat: y=ax²+bx+c, uchi x=−b/(2a)<br>• Aniqlanish sohasi va qiymatlar sohasi`,
+      trig: `<b>Nima bu?</b> Burchaklar va uchburchaklar bilan bog‘liq funksiyalar.<br><b>Formulalar:</b><br>• sin²x + cos²x = 1<br>• sin 2x = 2 sin x cos x<br>• cos 2x = cos²x − sin²x<br>• 0°, 30°, 45°, 60°, 90° qiymatlari`,
+      calculus: `<b>Nima bu?</b> O‘zgarish tezligi va yuzani hisoblash.<br><b>Formulalar:</b><br>• (xⁿ)′ = n xⁿ⁻¹<br>• ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C<br>• Aniq integral: F(b) − F(a)`,
+      probability: `<b>Nima bu?</b> Variantlarni sanash va ehtimollik.<br><b>Formulalar:</b><br>• P(A) = m/n<br>• n! = 1·2·...·n<br>• C(n,k) = n! / (k!(n−k)!)`,
+      generic: `<b>Nima bu?</b> Asosiy tushuncha va qoidalar.<br><b>Yondashuv:</b> Shartni o‘qing → formulani tanlang → hisoblang → tekshiring.`
+    };
+    const text = blocks[c] || blocks.generic;
+    html += `<div class="card"><h3>${i+1}. ${t.title}</h3><p class="muted">${t.section}</p><div class="note">${text}</div></div>`;
+  });
+  main.innerHTML = html;
+}
+
+function showTests(){
+  let html = '<div class="section-title">Mavzu testlari</div><h2 class="lesson-title">Har mavzudan 30 ta test</h2><p class="lead">Kerakli mavzuni tanlang va 30 ta savolni yeching.</p><div class="topiclist" style="max-height:none">';
+  topics.forEach((t,i)=>{
+    html += `<button class="topicbtn" onclick="startTopicQuizFromList(${i})"><small>${i+1}</small> ${t.title}</button>`;
+  });
+  html += '</div>';
+  main.innerHTML = html;
+}
+
+function startTopicQuizFromList(idx){
+  active = idx;
+  startTopicQuiz();
+}
+
+
+function showFinal(){
+  let qs = [...finalBank];
+  for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
+  qs = qs.slice(0,45);
+  main.innerHTML=`<div class="section-title">Yakuniy sinov</div><h2 class="lesson-title">Milliy sertifikat uslubidagi 45 talik test</h2><p class="lead">Savollar aralashgan, qiyinroq va haqiqiy imtihon uslubiga yaqin. Har biriga bitta javob belgilang. Natija va izohlar oxirida.</p><div class="note"><b>Foydali manbalar:</b><br>• Rasmiy namunaviy testlar: gov.uz / uzbmb.uz<br>• YouTube: "Milliy sertifikat matematika original savollar tahlili"<br>• Telegram kanallar: @Dustov_math, @MatematikaMilliy_Sertifikat</div><div class="progress"><span id="finalProgress"></span></div><form id="finalForm">${qs.map((q,i)=>`<div class="quizq"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="f${i}" value="${j}"> ${String.fromCharCode(65+j)}) ${o}</label>`).join("")}</div>`).join("")}<button class="btn green" type="submit">45 ta savolni yakunlash</button><div id="finalResult"></div></form>`;
+  document.querySelectorAll('#finalForm input').forEach(x=>x.onchange=()=>{let n=document.querySelectorAll('#finalForm input:checked').length;document.getElementById("finalProgress").style.width=(n/45*100)+"%"});
+  document.getElementById("finalForm").onsubmit=e=>{
+    e.preventDefault();
+    let c=0,answered=0;
+    qs.forEach((q,i)=>{let a=e.target.querySelector(`input[name=f${i}]:checked`);if(a){answered++;if(+a.value===q[2])c++}});
+    document.getElementById("finalResult").innerHTML=`<div class="result ${c<23?'bad':''}"><h3>Natija: ${c}/45 (${Math.round(c/45*100)}%)</h3><p>Javob berilgan: ${answered}/45. ${c>=32?'Ajoyib!':'Yana mashq qiling.'}</p>${qs.map((q,i)=>`<p>${i+1}. To‘g‘ri: ${String.fromCharCode(65+q[2])} — ${q[3]}</p>`).join("")}</div>`;
+    document.getElementById("finalResult").scrollIntoView({behavior:"smooth"});
+  };
+}
+
+function showProgress(){
+  let done=scores.filter(x=>x!==undefined).length,avg=done?Math.round(scores.reduce((a,b)=>a+(b||0),0)/done):0;
+  main.innerHTML=`<div class="section-title">Shaxsiy statistika</div><h2 class="lesson-title">O‘rganish natijalari</h2><div class="grid2"><div class="card"><h3>${done}/${topics.length}</h3><p class="muted">Testi bajarilgan mavzular</p></div><div class="card"><h3>${avg}%</h3><p class="muted">Mavzular bo‘yicha o‘rtacha natija</p></div></div><div class="card"><h3>Mavzular natijasi</h3>${topics.map((t,i)=>`<p class="muted">${i+1}. ${t.title} — ${scores[i]===undefined?"Hali bajarilmagan":scores[i]+"%"}</p>`).join("")}</div>`;
+}
+
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(b.dataset.view==="explain")showExplain();if(b.dataset.view==="tests")showTests();if(b.dataset.view==="final")showFinal();if(b.dataset.view==="progress")showProgress()});
+
+let seconds=150*60, timerStarted=false, timerInterval;
+function startTimer(){
+  if(timerStarted) return;
+  timerStarted=true;
+  document.getElementById("timer").textContent="150:00";
+  timerInterval=setInterval(()=>{
+    if(seconds<=0){document.getElementById("timer").textContent="00:00";clearInterval(timerInterval);return;}
+    seconds--;
+    let m=Math.floor(seconds/60),s=seconds%60;
+    document.getElementById("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  },1000);
+}
+document.getElementById("timer").onclick=startTimer;
+
+
+function startApp(){
+  document.getElementById('splash').style.display='none';
+  document.querySelector('header').style.display='flex';
+  document.querySelector('.wrap').style.display='block';
+  // Generate floating math symbols
+  const symbols = ['+','−','×','÷','=','√','π','∑','∫','α','β','sin','cos','log','x²','y=','∞','≠','≤','≥'];
+  const bg = document.getElementById('mathBg');
+  for(let i=0;i<25;i++){
+    const s = document.createElement('span');
+    s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left = Math.random()*100 + '%';
+    s.style.animationDelay = (Math.random()*20) + 's';
+    s.style.animationDuration = (15 + Math.random()*15) + 's';
+    s.style.fontSize = (18 + Math.random()*30) + 'px';
+    bg.appendChild(s);
+  }
+}
+// Hide main parts initially
+document.querySelector('header').style.display='none';
+document.querySelector('.wrap').style.display='none';
+
+renderList();showExplain();
+</script>
+</body>
+</html>
